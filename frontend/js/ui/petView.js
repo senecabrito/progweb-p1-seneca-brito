@@ -10,14 +10,15 @@ let nomeDoTutor = new Map();
 function celula(texto, classe = '') {
   const td = document.createElement('td'); td.textContent = texto ?? '—'; td.className = classe; return td;
 }
-function botao(texto, acao, id, classe) {
+function botao(texto, acao, pet, classe) {
   const b = document.createElement('button'); b.type = 'button'; b.textContent = texto;
-  b.className = `btn btn-sm ${classe}`; b.dataset.acao = acao; b.dataset.id = id; return b;
+  b.className = `btn btn-sm ${classe}`; b.dataset.acao = acao; b.dataset.id = pet.id;
+  b.setAttribute('aria-label', `${texto} pet ${pet.nome}`); return b;
 }
 function linha(pet, editandoId) {
   const tr = document.createElement('tr'); if (pet.id === editandoId) tr.className = 'editando';
   const acoes = celula('', 'text-end text-nowrap');
-  acoes.append(botao('Editar', 'editar', pet.id, 'btn-outline-primary me-1'), botao('Remover', 'remover', pet.id, 'btn-outline-danger'));
+  acoes.append(botao('Editar', 'editar', pet, 'btn-outline-primary me-1'), botao('Remover', 'remover', pet, 'btn-outline-danger'));
   tr.append(celula(pet.id), celula(pet.nome), celula(pet.especie), celula(pet.raca), celula(nomeDoTutor.get(pet.tutorId) ?? `tutor #${pet.tutorId} (removido)`), acoes);
   return tr;
 }

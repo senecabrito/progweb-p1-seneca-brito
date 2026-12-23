@@ -9,14 +9,15 @@ const el = {
 function celula(texto, classe = '') {
   const td = document.createElement('td'); td.textContent = texto ?? '—'; td.className = classe; return td;
 }
-function botao(texto, acao, id, classe) {
+function botao(texto, acao, tutor, classe) {
   const b = document.createElement('button'); b.type = 'button'; b.textContent = texto;
-  b.className = `btn btn-sm ${classe}`; b.dataset.acao = acao; b.dataset.id = id; return b;
+  b.className = `btn btn-sm ${classe}`; b.dataset.acao = acao; b.dataset.id = tutor.id;
+  b.setAttribute('aria-label', `${texto} tutor ${tutor.nome}`); return b;
 }
 function linha(tutor, editandoId) {
   const tr = document.createElement('tr'); if (tutor.id === editandoId) tr.className = 'editando';
   const acoes = celula('', 'text-end text-nowrap');
-  acoes.append(botao('Editar', 'editar', tutor.id, 'btn-outline-primary me-1'), botao('Remover', 'remover', tutor.id, 'btn-outline-danger'));
+  acoes.append(botao('Editar', 'editar', tutor, 'btn-outline-primary me-1'), botao('Remover', 'remover', tutor, 'btn-outline-danger'));
   tr.append(celula(tutor.id), celula(tutor.nome), celula(tutor.email), celula(tutor.telefone), acoes); return tr;
 }
 

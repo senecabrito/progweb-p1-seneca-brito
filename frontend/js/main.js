@@ -31,6 +31,7 @@ async function salvarTutor(dados) {
     else await tutorService.criar(dados);
     aviso.sucesso(editandoId ? 'Tutor atualizado.' : 'Tutor cadastrado.');
     tutorView.limparForm(); tutores.set({ editandoId: null }); await carregarTutores();
+    document.querySelector('#tutor-nome').focus();
   } catch (e) { aviso.erro(e.message); }
   finally { tutores.set({ salvando: false }); }
 }
@@ -47,6 +48,7 @@ async function removerTutor(id) {
   try {
     await tutorService.remover(id); aviso.sucesso('Tutor removido.');
     if (tutores.get().editandoId === id) cancelarEdicaoTutor(); await carregarTutores();
+    document.querySelector('#titulo-tutores').focus();
   } catch (e) { aviso.erro(e.message); }
 }
 
@@ -65,6 +67,7 @@ async function salvarPet(dados) {
     else await petService.criar(dados);
     aviso.sucesso(editandoId ? 'Pet atualizado.' : 'Pet cadastrado.');
     petView.limparForm(); pets.set({ editandoId: null }); await carregarPets();
+    document.querySelector('#pet-nome').focus();
   } catch (e) { aviso.erro(e.message); }
   finally { pets.set({ salvando: false }); }
 }
@@ -81,6 +84,7 @@ async function removerPet(id) {
   try {
     await petService.remover(id); aviso.sucesso('Pet removido.');
     if (pets.get().editandoId === id) cancelarEdicaoPet(); await carregarPets();
+    document.querySelector('#titulo-pets').focus();
   } catch (e) { aviso.erro(e.message); }
 }
 
